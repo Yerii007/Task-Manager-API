@@ -1,6 +1,7 @@
 import eventlet
 eventlet.monkey_patch()
 
+import os
 import logging
 # Import socketio from models - this is the key change
 from models import socketio, join_room, emit, disconnect, leave_room
@@ -90,8 +91,10 @@ def create_app():
 if __name__ == '__main__':
     flask_app = create_app()
 
+    port = int(os.environ.get('PORT', 8000))
+
     # Uncomment for development only to auto-create tables
     # with flask_app.app_context():
     #     db.create_all()
 
-    socketio.run(flask_app, debug=True, host='0.0.0.0', port=5000)
+    socketio.run(flask_app, debug=True, host='0.0.0.0', port=port)
